@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>All Teachers</title>
+	<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+	<nav>
+		<a href="/">All Teachers</a>
+	</nav>
+   <form method="get" action="/">
+    <input type="search" name="q" placeholder="Search..." value="<%= search || '' %>">
+    <button type="submit">Search</button>
+</form>
+
+<h1 style="text-align: center;">All Teachers</h1>
+
+<% if (teachersList.length === 0) { %>
+    <p id="err">ERROR: No matching Document found.</p>
+<% } else { %>
+    <% teachersList.forEach(teacher => { %>
+        <div class="all-students-container">
+            <span>Name: <%= teacher.first_name %> <%= teacher.last_name %></span>
+            <span>, Phone: <%= teacher.phone_number %></span>
+            <span>, Subject: <%= teacher.subject_taught %></span>
+        </div>
+    <% }) %>
+<% } %>
+
+<div class="pagination">
+    <% if (page > 1) { %>
+        <a href="/?page=<%= prevPage %>&q=<%= search %>">Previous</a>
+    <% } %>
+
+    Page <%= page %> of <%= totalPages %>
+
+    <% if (page < totalPages) { %>
+        <a href="/?page=<%= nextPage %>&q=<%= search %>">Next</a>
+    <% } %>
+</div>
+
+        
+</body>
+                  
+</html>

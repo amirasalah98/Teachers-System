@@ -1,0 +1,5 @@
+Teacher table contains 1000 teacher
+- unsert to database => done
+- return 10 per page using pagination => done
+- search input with pagination
+- parameters (take-skip-searchWord)
